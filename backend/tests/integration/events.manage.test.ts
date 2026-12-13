@@ -89,4 +89,9 @@ describe('managing events', () => {
     expect(response.status).toBe(409);
     expect(await EventModel.findById(id)).not.toBeNull();
   });
+
+  it('does not change seats on update', async () => {
+    const response = await send('put', id, { ...input, seatsAvailable: 5 });
+    expect(response.body.event.seatsAvailable).toBe(100);
+  });
 });
