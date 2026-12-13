@@ -7,3 +7,11 @@ api.interceptors.request.use((config) => {
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
+
+api.interceptors.response.use(undefined, (error) => {
+  // A 401 from login means wrong password, not an expired session
+  if (error.response?.status === 401 && !error.config?.url?.startsWith('/auth/')) {
+    window.dispatchEvent(new Event('session-expired'));
+  }
+  return Promise.reject(error);
+});

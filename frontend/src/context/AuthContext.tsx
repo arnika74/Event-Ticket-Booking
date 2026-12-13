@@ -1,6 +1,7 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import * as authApi from '../api/auth.api';
 import type { User } from '../types';
+
 
 interface Auth {
   user: User | null;
@@ -28,6 +29,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('user');
     setUser(null);
   }
+
+  useEffect(() => {
+    window.addEventListener('session-expired', logout);
+    return () => window.removeEventListener('session-expired', logout);
+    }, []);
 
   return <AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>;
 }

@@ -8,7 +8,7 @@ export default function EventCard({ event, onBook }: {
   const soldOut = event.seatsAvailable === 0;
 
   return (
-    <article className="flex flex-col rounded-2xl bg-white p-5 shadow">
+    <article className="flex flex-col rounded-2xl bg-white p-5 shadow transition hover:-translate-y-1 hover:shadow-lg">
       <span className="text-xs font-semibold uppercase text-indigo-500">{event.category}</span>
       <h2 className="text-xl font-bold">{event.name}</h2>
       <p className="text-slate-600">{event.venue}</p>
