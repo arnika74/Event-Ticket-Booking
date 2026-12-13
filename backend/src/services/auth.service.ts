@@ -9,7 +9,11 @@ export async function registerUser({ name, email, password }: RegisterInput) {
     throw new AppError('Email is already registered', 409);
   }
   const passwordHash = await bcrypt.hash(password, 10);
-  const user = await User.create({ name, email, passwordHash });
+  const user = await User.create({ name, email, passwordHash }).catch((error) => {
+    // The unique index catches two sign-ups arriving together
+    if (error.code === 11000) throw new AppError('Email is already registered', 409);
+    throw error;
+  });  
   return { id: user.id, name: user.name, email: user.email, role: user.role };
 }
 

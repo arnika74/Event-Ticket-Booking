@@ -1,7 +1,8 @@
 import { AppError } from '../errors/AppError';
 import { EventModel } from '../models/event.model';
 import { EventInput, SearchInput } from '../validators/event.schema';
-import { isObjectIdOrHexString } from 'mongoose';
+import mongoose, { isObjectIdOrHexString } from 'mongoose';
+import { Booking } from '../models/booking.model';
 
 async function rejectDuplicateCode<T>(action: () => Promise<T>): Promise<T> {
   try {
@@ -37,7 +38,13 @@ export async function updateEvent(id: string, input: EventInput) {
 
 export async function deleteEvent(id: string) {
   assertValidId(id);
-  found(await EventModel.findByIdAndDelete(id));
+  await mongoose.connection.transaction(async (session) => {
+    found(await EventModel.findByIdAndDelete(id, { session }));
+    // Throwing here rolls the deletion back, so booking history is kept
+    if (await Booking.exists({ event: id }).session(session)) {
+      throw new AppError('Cannot delete an event that has bookings', 409);
+    }
+  });
 }
 
 export async function addSeats(id: string, seats: number) {
