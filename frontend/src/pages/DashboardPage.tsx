@@ -1,15 +1,42 @@
+import { useEffect, useState } from 'react';
+import { getEvents } from '../api/events.api';
+import EventCard from '../components/EventCard';
+import SearchFilters from '../components/SearchFilters';
 import { useAuth } from '../context/AuthContext';
+import type { AppEvent, Filters } from '../types';
 
 export default function DashboardPage() {
   const { user, logout } = useAuth();
+  const [filters, setFilters] = useState<Filters>({});
+  const [events, setEvents] = useState<AppEvent[] | null>(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let stale = false; // ignore replies from an older search
+    getEvents(filters)
+      .then((found) => {
+        if (stale) return;
+        setEvents(found);
+        setError('');
+      })
+      .catch(() => !stale && setError('Could not load events'));
+    return () => { stale = true; };
+  }, [filters]);
 
   return (
-    <main className="p-6">
+    <main className="min-h-screen bg-slate-50 p-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-indigo-700">Upcoming events</h1>
         <button onClick={logout} className="rounded-lg border px-4 py-2">Log out</button>
       </div>
       <p className="mt-2 text-slate-600">Welcome, {user?.name}</p>
+      <SearchFilters onSearch={setFilters} />
+      {error && <p role="alert" className="text-red-600">{error}</p>}
+      {!error && events === null && <p>Loading events...</p>}
+      {!error && events?.length === 0 && <p>No events found</p>}
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {events?.map((event) => <EventCard key={event.id} event={event} />)}
+      </section>
     </main>
   );
 }
