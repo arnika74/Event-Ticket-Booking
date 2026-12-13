@@ -17,3 +17,12 @@ export interface AppEvent {
 }
 
 export type Filters = Record<string, string>;
+
+export interface Booking {
+  id: string;
+  event: AppEvent;
+  tickets: number;
+  totalPriceInPaise: number;
+  status: 'confirmed' | 'cancelled';
+  bookedAt: string;
+}

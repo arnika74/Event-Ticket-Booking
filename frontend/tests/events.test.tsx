@@ -64,4 +64,10 @@ describe('DashboardPage', () => {
     showDashboard();
     expect(await screen.findByText('No events found')).toBeInTheDocument();
   });
+
+  it('opens the booking dialog', async () => {
+    showDashboard();
+    await userEvent.click(await screen.findByRole('button', { name: 'Book' }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    });
 });
