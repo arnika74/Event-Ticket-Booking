@@ -8,6 +8,7 @@ import DashboardPage from '../src/pages/DashboardPage';
 import type { AppEvent } from '../src/types';
 
 vi.mock('../src/api/events.api');
+vi.mock('../src/api/bookings.api');
 
 const event: AppEvent = {
   id: '1', code: 'ROCK01', name: 'Rock Night', venue: 'City Hall', category: 'concert',
@@ -69,5 +70,12 @@ describe('DashboardPage', () => {
     showDashboard();
     await userEvent.click(await screen.findByRole('button', { name: 'Book' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+    });
+
+   it('confirms a successful booking', async () => {
+    showDashboard();
+    await userEvent.click(await screen.findByRole('button', { name: 'Book' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm booking' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Tickets booked');
     });
 });

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -91,5 +91,12 @@ describe('authentication', () => {
     signedInAs('admin');
     open('/');
     expect(await screen.findByRole('link', { name: 'Admin' })).toBeTruthy();
+    });
+
+    it('logs out when the session expires', async () => {
+    await logIn();
+    await heading('Upcoming events');
+    act(() => { window.dispatchEvent(new Event('session-expired')); });
+    expect(await heading('Log in')).toBeTruthy();
     });
 });
