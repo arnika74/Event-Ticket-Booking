@@ -4,3 +4,16 @@ export interface User {
   email: string;
   role: 'user' | 'admin';
 }
+
+export interface AppEvent {
+  id: string;
+  code: string;
+  name: string;
+  venue: string;
+  category: 'concert' | 'conference' | 'sports' | 'theatre';
+  startsAt: string;
+  priceInPaise: number;
+  seatsAvailable: number;
+}
+
+export type Filters = Record<string, string>;

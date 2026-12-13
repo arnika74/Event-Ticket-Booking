@@ -5,6 +5,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
 import { login, register } from '../src/api/auth.api';
 import { AuthProvider } from '../src/context/AuthContext';
+import { getEvents } from '../src/api/events.api';
+
+vi.mock('../src/api/events.api');
 
 vi.mock('../src/api/auth.api');
 
@@ -35,6 +38,7 @@ describe('authentication', () => {
     localStorage.clear();
     vi.resetAllMocks();
     vi.mocked(login).mockResolvedValue(session);
+    vi.mocked(getEvents).mockResolvedValue([]);
   });
 
   it('sends visitors to the login page', async () => {
