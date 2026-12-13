@@ -7,4 +7,8 @@ export function validateTicketCount(tickets: number, seatsAvailable: number): vo
   }
 }
 
-export function assertEventNotStarted(startsAt: Date, now: Date): void {}
+export function assertEventNotStarted(startsAt: Date, now: Date): void {
+    if (startsAt.getTime() <= now.getTime()) {
+    throw new Error('Event has already started');
+  }
+}
