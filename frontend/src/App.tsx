@@ -4,6 +4,7 @@ import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
 import Navbar from './components/Navbar';
 import MyBookingsPage from './pages/MyBookingsPage';
+import AdminPage from './pages/AdminPage';
 
 export default function App() {
   const { user } = useAuth();
@@ -17,6 +18,9 @@ export default function App() {
       <Route path="/" element={user ? <DashboardPage /> : <Navigate to="/login" replace />} />
       <Route path="/login" element={<AuthPage key="login" mode="login" />} />
       <Route path="/register" element={<AuthPage key="register" mode="register" />} />
+      <Route path="/admin" element={
+        user?.role === 'admin' ? protectedPage(<AdminPage />) : <Navigate to="/" replace />
+      } />
     </Routes>
   );
 }
