@@ -14,5 +14,5 @@ export function assertEventNotStarted(startsAt: Date, now: Date): void {
 }
 
 export function calculateTotalPrice(priceInPaise: number, tickets: number): number {
-  return 0;
+  return priceInPaise * tickets;
 }
