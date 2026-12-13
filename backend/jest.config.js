@@ -8,4 +8,5 @@ module.exports = {
   transform: {
     ...tsJestTransformCfg,
   },
+  collectCoverageFrom: ['src/**/*.ts', '!src/server.ts', '!src/scripts/**'],
 };
