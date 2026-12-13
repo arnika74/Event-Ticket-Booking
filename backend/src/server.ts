@@ -5,6 +5,7 @@ import { connectDatabase } from './config/db';
 async function start() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error('MONGODB_URI is not set');
+  if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is not set');
 
   await connectDatabase(uri);
   console.log('Database connected');
