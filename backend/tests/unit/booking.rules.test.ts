@@ -2,6 +2,8 @@ import {
   validateTicketCount,
   assertEventNotStarted,
   calculateTotalPrice,
+  assertCanCancel,
+  CancellableBooking,
 } from '../../src/services/booking.rules';
 
 describe('validateTicketCount', () => {
@@ -44,5 +46,35 @@ describe('calculateTotalPrice', () => {
 
   it('stays exact for prices that include paise', () => {
     expect(calculateTotalPrice(19999, 3)).toBe(59997);
+  });
+});
+
+describe('assertCanCancel', () => {
+  const now = new Date('2026-06-15T10:00:00Z');
+  const booking: CancellableBooking = {
+    userId: 'user-1',
+    status: 'confirmed',
+    eventStartsAt: new Date('2026-06-20T10:00:00Z'),
+  };
+
+  it('allows the owner to cancel before the event starts', () => {
+    expect(() => assertCanCancel(booking, 'user-1', now)).not.toThrow();
+  });
+
+  it('rejects another user', () => {
+    expect(() => assertCanCancel(booking, 'user-2', now))
+      .toThrow('You can only cancel your own booking');
+  });
+
+  it('rejects an already cancelled booking', () => {
+    const cancelled: CancellableBooking = { ...booking, status: 'cancelled' };
+    expect(() => assertCanCancel(cancelled, 'user-1', now))
+      .toThrow('Booking is already cancelled');
+  });
+
+  it('rejects cancelling after the event has started', () => {
+    const started = { ...booking, eventStartsAt: new Date('2026-06-10T10:00:00Z') };
+    expect(() => assertCanCancel(started, 'user-1', now))
+      .toThrow('Event has already started');
   });
 });

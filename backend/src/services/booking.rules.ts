@@ -16,3 +16,11 @@ export function assertEventNotStarted(startsAt: Date, now: Date): void {
 export function calculateTotalPrice(priceInPaise: number, tickets: number): number {
   return priceInPaise * tickets;
 }
+
+export interface CancellableBooking {
+  userId: string;
+  status: 'confirmed' | 'cancelled';
+  eventStartsAt: Date;
+}
+
+export function assertCanCancel(booking: CancellableBooking, userId: string, now: Date): void {}
