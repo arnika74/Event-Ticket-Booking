@@ -1,1 +1,8 @@
-export function validateTicketCount(tickets: number, seatsAvailable: number): void {}
+export function validateTicketCount(tickets: number, seatsAvailable: number): void {
+    if (!Number.isInteger(tickets) || tickets < 1) {
+    throw new Error('Tickets must be a whole number of at least 1');
+  }
+  if (tickets > seatsAvailable) {
+    throw new Error('Not enough seats available');
+  }
+}
