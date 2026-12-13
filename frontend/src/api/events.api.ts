@@ -20,3 +20,17 @@ export async function getEvents(filters: Filters) {
   const { data } = await api.get<{ events: AppEvent[] }>(path, { params });
   return data.events;
 }
+
+export type EventData = Omit<AppEvent, 'id' | 'seatsAvailable'> & { seatsAvailable?: number };
+
+export async function saveEvent(input: EventData, id?: string) {
+  await (id ? api.put(`/events/${id}`, input) : api.post('/events', input));
+}
+
+export async function deleteEvent(id: string) {
+  await api.delete(`/events/${id}`);
+}
+
+export async function addSeats(id: string, seats: number) {
+  await api.post(`/events/${id}/add-seats`, { seats });
+}

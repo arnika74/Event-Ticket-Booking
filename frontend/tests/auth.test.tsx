@@ -77,4 +77,19 @@ describe('authentication', () => {
     expect(await heading('Log in')).toBeTruthy();
     expect(localStorage.getItem('token')).toBeNull();
   });
+
+  const signedInAs = (role: string) =>
+    localStorage.setItem('user', JSON.stringify({ ...session.user, role }));
+
+    it('keeps normal users out of admin', async () => {
+    signedInAs('user');
+    open('/admin');
+    expect(await heading('Upcoming events')).toBeTruthy();
+    });
+
+    it('shows admins the Admin link', async () => {
+    signedInAs('admin');
+    open('/');
+    expect(await screen.findByRole('link', { name: 'Admin' })).toBeTruthy();
+    });
 });
