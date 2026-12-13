@@ -4,12 +4,14 @@ import EventCard from '../components/EventCard';
 import SearchFilters from '../components/SearchFilters';
 import { useAuth } from '../context/AuthContext';
 import type { AppEvent, Filters } from '../types';
+import BookingModal from '../components/BookingModal';
 
 export default function DashboardPage() {
   const { user, logout } = useAuth();
   const [filters, setFilters] = useState<Filters>({});
   const [events, setEvents] = useState<AppEvent[] | null>(null);
   const [error, setError] = useState('');
+  const [selected, setSelected] = useState<AppEvent | null>(null);
 
   useEffect(() => {
     let stale = false; // ignore replies from an older search
@@ -35,8 +37,16 @@ export default function DashboardPage() {
       {!error && events === null && <p>Loading events...</p>}
       {!error && events?.length === 0 && <p>No events found</p>}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {events?.map((event) => <EventCard key={event.id} event={event} />)}
+        {events?.map((event) => <EventCard key={event.id} event={event} onBook={setSelected} />)}        
       </section>
+
+      {selected && (
+        <BookingModal
+            event={selected}
+            onClose={() => setSelected(null)}
+            onBooked={() => { setSelected(null); setFilters({ ...filters }); }}
+        />
+        )}
     </main>
   );
 }
