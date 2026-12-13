@@ -24,4 +24,9 @@ describe('app', () => {
     expect(response.status).toBe(400);
     expect(response.body).toEqual({ message: 'Invalid JSON' });
   });
+
+  it('allows requests from the frontend', async () => {
+    const response = await request(app).get('/api/health').set('Origin', 'http://localhost:5173');
+    expect(response.headers['access-control-allow-origin']).toBe('http://localhost:5173');
+  });
 });

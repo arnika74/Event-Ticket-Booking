@@ -3,6 +3,7 @@ import request from 'supertest';
 import { createApp } from '../../src/app';
 import { EventModel } from '../../src/models/event.model';
 import { useTestDatabase } from '../helpers/db';
+import { Booking } from '../../src/models/booking.model';
 
 describe('managing events', () => {
   useTestDatabase();
@@ -80,5 +81,12 @@ describe('managing events', () => {
   it('returns 404 for a malformed id', async () => {
     const response = await send('delete', 'abc');
     expect(response.body.message).toBe('Event not found');
+  });
+
+  it('does not delete an event that has bookings', async () => {
+    await Booking.create({ user: unknownId, event: id, tickets: 1, totalPriceInPaise: 50000 });
+    const response = await send('delete', id);
+    expect(response.status).toBe(409);
+    expect(await EventModel.findById(id)).not.toBeNull();
   });
 });
