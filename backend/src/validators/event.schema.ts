@@ -32,3 +32,7 @@ export const searchSchema = z
   });
 
 export type SearchInput = z.infer<typeof searchSchema>;
+
+export const addSeatsSchema = z.object({
+  seats: z.number().int().min(1, 'Seats must be a whole number of at least 1'),
+});

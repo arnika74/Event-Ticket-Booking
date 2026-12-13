@@ -8,9 +8,16 @@ import { list } from '../controllers/event.controller';
 import { search } from '../controllers/event.controller';
 import { validateQuery } from '../middleware/validate';
 import { searchSchema } from '../validators/event.schema';
+import { update } from '../controllers/event.controller';
+import { remove } from '../controllers/event.controller';
+import { increaseSeats } from '../controllers/event.controller';
+import { addSeatsSchema } from '../validators/event.schema';
 
 export const eventRoutes = Router();
 eventRoutes.post('/', authenticate, requireAdmin, validate(eventSchema), create);
 
 eventRoutes.get('/', authenticate, list);
 eventRoutes.get('/search', authenticate, validateQuery(searchSchema), search);
+eventRoutes.put('/:id', authenticate, requireAdmin, validate(eventSchema), update);
+eventRoutes.delete('/:id', authenticate, requireAdmin, remove);
+eventRoutes.post('/:id/add-seats', authenticate, requireAdmin, validate(addSeatsSchema), increaseSeats);

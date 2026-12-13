@@ -1,10 +1,11 @@
 import { AppError } from '../errors/AppError';
 import { EventModel } from '../models/event.model';
 import { EventInput, SearchInput } from '../validators/event.schema';
+import { isObjectIdOrHexString } from 'mongoose';
 
-export async function createEvent(input: EventInput) {
+async function rejectDuplicateCode<T>(action: () => Promise<T>): Promise<T> {
   try {
-    return await EventModel.create(input);
+    return await action();
   } catch (error) {
     // 11000 is MongoDB's duplicate key error
     if ((error as { code?: number }).code === 11000) {
@@ -12,6 +13,38 @@ export async function createEvent(input: EventInput) {
     }
     throw error;
   }
+}
+
+function assertValidId(id: string) {
+  if (!isObjectIdOrHexString(id)) throw new AppError('Event not found', 404);
+}
+
+function found<T>(event: T | null): T {
+  if (!event) throw new AppError('Event not found', 404);
+  return event;
+}
+
+export function createEvent(input: EventInput) {
+  return rejectDuplicateCode(() => EventModel.create(input));
+}
+
+export async function updateEvent(id: string, input: EventInput) {
+  assertValidId(id);
+  return found(await rejectDuplicateCode(async () =>
+    EventModel.findByIdAndUpdate(id, input, { returnDocument: 'after', runValidators: true })
+  ));
+}
+
+export async function deleteEvent(id: string) {
+  assertValidId(id);
+  found(await EventModel.findByIdAndDelete(id));
+}
+
+export async function addSeats(id: string, seats: number) {
+  assertValidId(id);
+  return found(await EventModel.findByIdAndUpdate(
+    id, { $inc: { seatsAvailable: seats } }, { returnDocument: 'after' }
+  ));
 }
 
 // Treat the search text literally, not as a regular expression
