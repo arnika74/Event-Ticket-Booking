@@ -23,4 +23,12 @@ export interface CancellableBooking {
   eventStartsAt: Date;
 }
 
-export function assertCanCancel(booking: CancellableBooking, userId: string, now: Date): void {}
+export function assertCanCancel(booking: CancellableBooking, userId: string, now: Date): void {
+  if (booking.userId !== userId) {
+    throw new Error('You can only cancel your own booking');
+  }
+  if (booking.status === 'cancelled') {
+    throw new Error('Booking is already cancelled');
+  }
+  assertEventNotStarted(booking.eventStartsAt, now);
+}
