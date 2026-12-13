@@ -1,46 +1,20 @@
-backend/node_modules
-
-# Dependencies
+# installed packages
 node_modules/
-**/node_modules/
 
-# Environment variables and secrets
+# secrets
 .env
 .env.*
 !.env.example
 
-# Build outputs
+# generated output
 dist/
 build/
 coverage/
 
-# Logs
+# logs and system files
 *.log
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-
-# Cache
-.cache/
-.parcel-cache/
-.eslintcache/
-.vite/
-
-# TypeScript
-*.tsbuildinfo
-
-# Testing
-.nyc_output/
-
-# OS generated files
 .DS_Store
 Thumbs.db
-desktop.ini
 
-# IDE settings
-.vscode/
-.idea/
-
-# Temporary files
-*.tmp
-*.temp
+# submission bundle
+*.bundle
