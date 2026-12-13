@@ -13,6 +13,8 @@ export const eventSchema = z.object({
   seatsAvailable: z.number().int().min(0),
 });
 
+export const updateEventSchema = eventSchema.omit({ seatsAvailable: true });
+
 export type EventInput = z.infer<typeof eventSchema>;
 
 const term = z.string().trim().min(1).optional();

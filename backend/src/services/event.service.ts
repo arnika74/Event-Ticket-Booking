@@ -29,7 +29,7 @@ export function createEvent(input: EventInput) {
   return rejectDuplicateCode(() => EventModel.create(input));
 }
 
-export async function updateEvent(id: string, input: EventInput) {
+export async function updateEvent(id: string, input: Omit<EventInput, 'seatsAvailable'>) {
   assertValidId(id);
   return found(await rejectDuplicateCode(async () =>
     EventModel.findByIdAndUpdate(id, input, { returnDocument: 'after', runValidators: true })
