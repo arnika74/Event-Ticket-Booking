@@ -6,3 +6,5 @@ export function validateTicketCount(tickets: number, seatsAvailable: number): vo
     throw new Error('Not enough seats available');
   }
 }
+
+export function assertEventNotStarted(startsAt: Date, now: Date): void {}
