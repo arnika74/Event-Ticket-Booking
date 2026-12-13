@@ -1,0 +1,1 @@
+export function validateTicketCount(tickets: number, seatsAvailable: number): void {}
