@@ -1,4 +1,8 @@
-import { validateTicketCount, assertEventNotStarted } from '../../src/services/booking.rules';
+import {
+  validateTicketCount,
+  assertEventNotStarted,
+  calculateTotalPrice,
+} from '../../src/services/booking.rules';
 
 describe('validateTicketCount', () => {
   it.each([0, -1, 1.5, NaN])('rejects %p tickets', (tickets) => {
@@ -30,5 +34,15 @@ describe('assertEventNotStarted', () => {
 
   it('rejects an event that starts exactly now', () => {
     expect(() => assertEventNotStarted(now, now)).toThrow('Event has already started');
+  });
+});
+
+describe('calculateTotalPrice', () => {
+  it('multiplies the ticket price by the number of tickets', () => {
+    expect(calculateTotalPrice(50000, 3)).toBe(150000);
+  });
+
+  it('stays exact for prices that include paise', () => {
+    expect(calculateTotalPrice(19999, 3)).toBe(59997);
   });
 });

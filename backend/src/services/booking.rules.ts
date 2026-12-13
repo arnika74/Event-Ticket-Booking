@@ -12,3 +12,7 @@ export function assertEventNotStarted(startsAt: Date, now: Date): void {
     throw new Error('Event has already started');
   }
 }
+
+export function calculateTotalPrice(priceInPaise: number, tickets: number): number {
+  return 0;
+}
