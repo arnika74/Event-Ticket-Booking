@@ -15,7 +15,7 @@ async function rejectDuplicateCode<T>(action: () => Promise<T>): Promise<T> {
   }
 }
 
-function assertValidId(id: string) {
+export function assertValidId(id: string) {
   if (!isObjectIdOrHexString(id)) throw new AppError('Event not found', 404);
 }
 
