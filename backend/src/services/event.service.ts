@@ -1,6 +1,6 @@
 import { AppError } from '../errors/AppError';
 import { EventModel } from '../models/event.model';
-import { EventInput } from '../validators/event.schema';
+import { EventInput, SearchInput } from '../validators/event.schema';
 
 export async function createEvent(input: EventInput) {
   try {
@@ -12,4 +12,23 @@ export async function createEvent(input: EventInput) {
     }
     throw error;
   }
+}
+
+// Treat the search text literally, not as a regular expression
+const contains = (text: string) =>
+  new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+
+export async function searchEvents(filters: SearchInput) {
+  const { name, venue, category, from, to, minPrice, maxPrice } = filters;
+  const query = EventModel.find({ startsAt: { $gt: new Date() } });
+
+  if (name) query.where('name', contains(name));
+  if (venue) query.where('venue', contains(venue));
+  if (category) query.where('category', category);
+  if (from) query.where('startsAt').gte(from.getTime());
+  if (to) query.where('startsAt').lte(to.getTime());
+  if (minPrice !== undefined) query.where('priceInPaise').gte(minPrice);
+  if (maxPrice !== undefined) query.where('priceInPaise').lte(maxPrice);
+
+  return query.sort({ startsAt: 1 });
 }
