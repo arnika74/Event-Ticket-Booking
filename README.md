@@ -44,8 +44,8 @@ Reports: [backend](docs/backend-test-report.txt), [frontend](docs/frontend-test-
 - Updating an event does not change its seats; use "Add seats".
 
 ## Screenshots
+![login](docs/screenshots/login.png)
 ![Events](docs/screenshots/events.png)
-![Booking](docs/screenshots/booking.png)
 ![My bookings](docs/screenshots/my-bookings.png)
 ![Admin](docs/screenshots/admin.png)
 ![Mobile](docs/screenshots/mobile.png)
