@@ -311,9 +311,6 @@ The commit history shows the TDD cycle: a `test:` commit with failing tests, fol
 ### Events
 ![Events](docs/screenshots/events.png)
 
-### Booking
-![Booking](docs/screenshots/booking.png)
-
 ### My bookings
 ![My bookings](docs/screenshots/my-bookings.png)
 
